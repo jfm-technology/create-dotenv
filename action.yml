@@ -1,0 +1,25 @@
+---
+name: Build .env files
+description: Create .env file based on vars and secrets
+
+inputs:
+  filename:
+    description: "The filename to write to"
+    required: false
+    default: .env
+  vars:
+    description: "JSON encoded vars context"
+    required: false
+    default: "{}"
+  secrets:
+    description: "JSON encoded secrets context"
+    required: false
+    default: "{}"
+  prefix:
+    destription: "Prefix to match and remove"
+    required: false
+    default: ""
+
+runs:
+  using: "node16"
+  main: "index.js"

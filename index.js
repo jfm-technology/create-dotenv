@@ -1,0 +1,34 @@
+const core = require('@actions/core');
+const fs = require("fs");
+
+function gatherEnv(env, obj, prefix) {
+    for (const key of Object.keys(obj)) {
+        if (key.startsWith(prefix)) {
+            const realKey = key.slice(prefix.length);
+            env[realKey] = obj[key];
+        }
+    }
+}
+
+try {
+    const prefix = core.getInput('prefix');
+    const vars = JSON.parse(core.getInput('vars'));
+    const secrets = JSON.parse(core.getInput('secrets'));
+    const filename = core.getInput('filename');
+
+    let env = {};
+    gatherEnv(env, vars, prefix);
+    gatherEnv(env, secrets, prefix);
+
+    let envContent = "";
+    for (const key of Object.keys(env)) {
+        const value = env[key];
+        envContent += `${key}=${value}\n`;
+    }
+
+    core.debug(envContent);
+
+    fs.writeFileSync(filename, envContent);
+} catch (error) {
+    core.setFailed(error.message);
+}
