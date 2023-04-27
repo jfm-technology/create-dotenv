@@ -19,7 +19,7 @@ inputs:
     description: "Prefix to match and remove"
     required: false
     default: ""
-  empty:
+  empty_placeholder:
     description: "Placeholder for empty values (converted to empty string)"
     required: false
     default: ""
