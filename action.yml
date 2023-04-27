@@ -19,6 +19,10 @@ inputs:
     description: "Prefix to match and remove"
     required: false
     default: ""
+  empty:
+    description: "Placeholder for empty values (converted to empty string)"
+    required: false
+    default: ""
 outputs:
   dotenv:
     description: "The contents of the .env file"

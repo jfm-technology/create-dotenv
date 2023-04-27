@@ -15,6 +15,7 @@ try {
     const vars = JSON.parse(core.getInput('vars'));
     const secrets = JSON.parse(core.getInput('secrets'));
     const filename = core.getInput('filename');
+    const empty_placeholder = core.getInput('empty_placeholder');
 
     let env = {};
     gatherEnv(env, vars, prefix);
@@ -22,7 +23,10 @@ try {
 
     let envContent = "";
     for (const key of Object.keys(env)) {
-        const value = env[key];
+        let value = env[key];
+        if (value === empty_placeholder) {
+            value = '';
+        }
         envContent += `${key}=${value}\n`;
     }
 

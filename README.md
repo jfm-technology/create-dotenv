@@ -20,6 +20,10 @@ Generate .env file based on prefixed vars and secrets (prefix removed).
 
 **Optional** Name of output file (defaults to .env). If empty string, do not write.
 
+### `empty_placeholder`
+
+**Optional** Placeholder for the empty value (replaced by the empty string)
+
 ## Outputs
 
 ### `dotenv`
@@ -47,6 +51,8 @@ in the .env file.
           secrets: ${{ toJSON(secrets) }}
           prefix: "DOCKER_"
           filename: ''
+          empty_placeholder: '#EMPTY'
 ```
 In this example, a secret called `DOCKER_ACCESS_KEY` will be stored as `ACCESS_KEY`
-in the string `${{ steps.dotenv.outputs.dotenv }}`.
+in the string `${{ steps.dotenv.outputs.dotenv }}`. If its value is `#EMPTY`, it
+will be replaced by an empty value.
