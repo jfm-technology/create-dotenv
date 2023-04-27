@@ -16,10 +16,12 @@ inputs:
     required: false
     default: "{}"
   prefix:
-    destription: "Prefix to match and remove"
+    description: "Prefix to match and remove"
     required: false
     default: ""
-
+outputs:
+  dotenv:
+    description: "The contents of the .env file"
 runs:
   using: "node16"
   main: "index.js"

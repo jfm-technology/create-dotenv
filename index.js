@@ -27,8 +27,11 @@ try {
     }
 
     core.debug(envContent);
+    core.setOutput('dotenv', envContent);
 
-    fs.writeFileSync(filename, envContent);
+    if (filename !== '') {
+        fs.writeFileSync(filename, envContent);
+    }
 } catch (error) {
     core.setFailed(error.message);
 }

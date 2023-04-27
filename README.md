@@ -18,13 +18,19 @@ Generate .env file based on prefixed vars and secrets (prefix removed).
 
 ### `filename`
 
-**Optional** Name of output file (defaults to .env).
+**Optional** Name of output file (defaults to .env). If empty string, do not write.
+
+## Outputs
+
+### `dotenv`
+
+Contents of environment file as string.
 
 ## Example usage
 
 ```yaml
       - name: Create .env
-        uses: ./.github/actions/create-dotenv
+        uses: jfm-technology/create-dotenv@v1
         with:
           vars: ${{ toJSON(vars) }}
           secrets: ${{ toJSON(secrets) }}
@@ -32,3 +38,15 @@ Generate .env file based on prefixed vars and secrets (prefix removed).
 ```
 In this example, a secret called `TEST_ACCESS_KEY` will be stored as `ACCESS_KEY`
 in the .env file.
+
+```yaml
+      - name: Get dotenv data
+        id: dotenv
+        uses: jfm-technology/create-dotenv@v1
+        with:
+          secrets: ${{ toJSON(secrets) }}
+          prefix: "DOCKER_"
+          filename: ''
+```
+In this example, a secret called `DOCKER_ACCESS_KEY` will be stored as `ACCESS_KEY`
+in the string `${{ steps.dotenv.outputs.dotenv }}`.
