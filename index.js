@@ -22,7 +22,9 @@ try {
     gatherEnv(env, secrets, prefix);
 
     let envContent = "";
-    for (const key of Object.keys(env)) {
+    let keys = Object.keys(env);
+    keys.sort();
+    for (const key of keys) {
         let value = env[key];
         if (value === empty_placeholder) {
             value = '';
