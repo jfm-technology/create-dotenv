@@ -1,4 +1,5 @@
 const core = require('@actions/core');
+const quote = requite('shell-quote/quote');
 const fs = require("fs");
 
 function gatherEnv(env, obj, prefix) {
@@ -29,7 +30,7 @@ try {
         if (value === empty_placeholder) {
             value = '';
         }
-        envContent += `${key}=${value}\n`;
+        envContent += key + '=' + quote([value]) + "\n";
     }
 
     core.debug(envContent);
