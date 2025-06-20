@@ -28,7 +28,8 @@ Generate .env file based on prefixed vars and secrets (prefix removed).
 
 ### `dotenv`
 
-Contents of environment file as string.
+Contents of environment file as string. Starting from version v2, all values
+are quoted.
 
 ## Example usage
 
