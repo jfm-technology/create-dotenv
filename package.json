@@ -11,6 +11,6 @@
   "license": "ISC",
   "dependencies": {
     "@actions/core": "^1.10.0",
-    "shell-quote": "^1.8.0"
+    "@mergesium/shell-quote": "^2.0.3"
   }
 }

@@ -1,5 +1,5 @@
 const core = require('@actions/core');
-const quote = require('shell-quote/quote');
+var { quote } = require('@mergesium/shell-quote/quote');
 const fs = require("fs");
 
 function gatherEnv(env, obj, prefix) {
