@@ -1,5 +1,5 @@
 const core = require('@actions/core');
-const quote = requite('shell-quote/quote');
+const quote = require('shell-quote/quote');
 const fs = require("fs");
 
 function gatherEnv(env, obj, prefix) {
