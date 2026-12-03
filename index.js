@@ -36,6 +36,12 @@ try {
     core.debug(envContent);
     core.setOutput('dotenv', envContent);
 
+    const jsonObj = {};
+    for (const key of keys) {
+        jsonObj[key] = env[key] === empty_placeholder ? '' : env[key];
+    }
+    core.setOutput('json', JSON.stringify(jsonObj));
+
     if (filename !== '') {
         fs.writeFileSync(filename, envContent);
     }

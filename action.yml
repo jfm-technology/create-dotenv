@@ -26,6 +26,8 @@ inputs:
 outputs:
   dotenv:
     description: "The contents of the .env file"
+  json:
+    description: "JSON object of the variables (prefix removed)"
 runs:
   using: "node24"
   main: "index.js"
