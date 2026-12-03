@@ -40,7 +40,7 @@ to `empty_placeholder` are replaced by the empty string.
 
 ```yaml
       - name: Create .env
-        uses: jfm-technology/create-dotenv@v3
+        uses: jfm-technology/create-dotenv@v4
         with:
           vars: ${{ toJSON(vars) }}
           secrets: ${{ toJSON(secrets) }}
@@ -52,7 +52,7 @@ in the .env file.
 ```yaml
       - name: Get dotenv data
         id: dotenv
-        uses: jfm-technology/create-dotenv@v3
+        uses: jfm-technology/create-dotenv@v4
         with:
           secrets: ${{ toJSON(secrets) }}
           prefix: "DOCKER_"
@@ -66,10 +66,11 @@ will be replaced by an empty value.
 ```yaml
       - name: Get json data
         id: dotenv
-        uses: jfm-technology/create-dotenv@v3
+        uses: jfm-technology/create-dotenv@v4
         with:
           vars: ${{ toJSON(vars) }}
           prefix: "APP_"
+          filename: ''
       - name: Use a value
         run: echo "${{ fromJSON(steps.dotenv.outputs.json).API_URL }}"
 ```
